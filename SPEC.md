@@ -35,3 +35,16 @@ Zero-build, client-only solitaire suite for 718labs. Public repo `718labs/solita
 ## Known notes
 - Auto-finish requires an empty waste in Klondike, so a fully-open tableau with waste cards left won't offer Finish.
 - Saved-game restore trusts localStorage shape; a corrupted save could break boot (clear site data to recover).
+
+## PWA (installable)
+- `manifest.webmanifest`: standalone display, theme/background from game
+  tokens, 192/512 `any` icons + 512 `maskable` icon (safe-zone padded).
+- `sw.js`: precaches the app shell (index, versioned CSS/JS, manifest,
+  icons); cache-first static assets, network-first navigation with cache
+  fallback; `skipWaiting`/`clients.claim`; old caches deleted on activate.
+- Cache name is tied to the asset version (`?v=20261223-d374af1` in
+  `index.html`): **bump the asset version and the `sw.js` CACHE name
+  together** on every CSS/JS change, or installed PWAs keep stale assets.
+- Install affordance: `beforeinstallprompt` button where supported; iOS
+  Share → Add to Home Screen hint. Dismissible, remembered in
+  localStorage; hidden when already running standalone.
