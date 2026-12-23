@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Solitaire — Klondike, FreeCell & Spider</title>
+  <meta name="description" content="Modern, mobile-first client-only Solitaire featuring Klondike, FreeCell, and Spider with stylized SVG cards." />
+  <meta name="theme-color" content="#0f3d2e" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=20261223-c25bdd7" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <button id="game-menu-btn" class="pill-btn game-switcher" aria-label="Switch game variant">
+          <span class="suit-dot">♠</span>
+          <span id="current-game-label">Klondike</span>
+          <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-chip" title="Moves">
+          <span class="stat-label">MOVES</span>
+          <span id="stat-moves" class="stat-value">0</span>
+        </div>
+        <div class="stat-chip" title="Time">
+          <span class="stat-label">TIME</span>
+          <span id="stat-time" class="stat-value">0:00</span>
+        </div>
+        <div class="stat-chip" title="Score">
+          <span class="stat-label">SCORE</span>
+          <span id="stat-score" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="theme-btn" class="icon-btn" title="Switch theme" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button id="sound-btn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Game Board -->
+    <main id="board" class="board" aria-label="Solitaire game board"></main>
+
+    <!-- Bottom Action Bar (mobile-first thumb zone) -->
+    <footer class="action-bar">
+      <button id="btn-new" class="action-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        <span>New</span>
+      </button>
+      <button id="btn-undo" class="action-btn" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+        <span>Undo</span>
+      </button>
+      <button id="btn-hint" class="action-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"></path></svg>
+        <span>Hint</span>
+      </button>
+      <button id="btn-auto" class="action-btn hidden">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        <span>Finish</span>
+      </button>
+      <button id="btn-stats" class="action-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Stats</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Game Selector Modal -->
+  <div id="modal-games" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-games-title">
+    <div class="modal-backdrop" data-close="modal-games"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-games-title">Choose Solitaire</h2>
+        <button class="icon-btn" data-close="modal-games" aria-label="Close">&times;</button>
+      </div>
+      <div class="variant-grid">
+        <button class="variant-option" data-variant="klondike-1">
+          <span class="variant-title">Klondike</span>
+          <span class="variant-sub">Draw 1 • Classic</span>
+        </button>
+        <button class="variant-option" data-variant="klondike-3">
+          <span class="variant-title">Klondike</span>
+          <span class="variant-sub">Draw 3 • Challenge</span>
+        </button>
+        <button class="variant-option" data-variant="freecell">
+          <span class="variant-title">FreeCell</span>
+          <span class="variant-sub">4 Cells • Strategy</span>
+        </button>
+        <button class="variant-option" data-variant="spider-1">
+          <span class="variant-title">Spider</span>
+          <span class="variant-sub">1 Suit • Relaxing</span>
+        </button>
+        <button class="variant-option" data-variant="spider-2">
+          <span class="variant-title">Spider</span>
+          <span class="variant-sub">2 Suits • Medium</span>
+        </button>
+        <button class="variant-option" data-variant="spider-4">
+          <span class="variant-title">Spider</span>
+          <span class="variant-sub">4 Suits • Master</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="modal-stats" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-stats-title">
+    <div class="modal-backdrop" data-close="modal-stats"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-stats-title">Statistics</h2>
+        <button class="icon-btn" data-close="modal-stats" aria-label="Close">&times;</button>
+      </div>
+      <div id="stats-content" class="stats-list"></div>
+      <div class="modal-footer">
+        <button id="btn-reset-stats" class="pill-btn danger">Reset Stats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="modal-win" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-win-title">
+    <div class="modal-backdrop" data-close="modal-win"></div>
+    <div class="modal-card win-card">
+      <div class="win-badge">🏆</div>
+      <h2 id="modal-win-title">You Won!</h2>
+      <p id="win-subtitle" class="win-subtitle">Klondike • Draw 1</p>
+      <div class="win-metrics">
+        <div class="win-metric">
+          <span class="stat-label">SCORE</span>
+          <span id="win-score" class="win-value">0</span>
+        </div>
+        <div class="win-metric">
+          <span class="stat-label">MOVES</span>
+          <span id="win-moves" class="win-value">0</span>
+        </div>
+        <div class="win-metric">
+          <span class="stat-label">TIME</span>
+          <span id="win-time" class="win-value">0:00</span>
+        </div>
+      </div>
+      <button id="btn-play-again" class="pill-btn primary-cta">Play Again</button>
+    </div>
+  </div>
+
+  <script src="cards.js?v=20261223-c25bdd7"></script>
+  <script src="engine.js?v=20261223-c25bdd7"></script>
+  <script src="app.js?v=20261223-c25bdd7"></script>
+</body>
+</html>
