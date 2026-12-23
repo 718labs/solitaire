@@ -14,6 +14,7 @@ A modern, mobile-first, zero-dependency Solitaire game built with vanilla HTML, 
 - **Client-side persistence** (`localStorage`) for active game state, undo history (last 50 moves), theme/sound preferences, and per-variant win statistics.
 - **3 built-in themes**: Emerald Felt, Midnight Slate, and Royal Burgundy.
 - **Hints, Undo, Auto-Finish**, and subtle Web Audio sound effects.
+- **How-to-play explanations** for each variant (tap the ? button).
 
 ## How to Run
 Open `index.html` directly in any modern browser, or host the folder statically on any web host.

@@ -538,3 +538,46 @@ html, body {
   .pill-btn { padding: 6px 10px; font-size: 12px; }
   .board { padding: 4px 6px 12px; }
 }
+
+/* ---------------- Rules Modal Content ---------------- */
+.rules-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.rules-subtitle {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rules-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rules-list li strong {
+  color: var(--text);
+}
+
+.rules-tip {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+}

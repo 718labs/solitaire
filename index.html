@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=20261223-c25bdd7" />
+  <link rel="stylesheet" href="styles.css?v=20261223-cb40039" />
 </head>
 <body>
   <div class="app-shell">
@@ -39,6 +39,9 @@
       </div>
 
       <div class="hud-right">
+        <button id="rules-btn" class="icon-btn" title="How to play" aria-label="How to play">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
         <button id="theme-btn" class="icon-btn" title="Switch theme" aria-label="Switch theme">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
@@ -117,6 +120,21 @@
     </div>
   </div>
 
+  <!-- Rules Modal -->
+  <div id="modal-rules" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-rules-title">
+    <div class="modal-backdrop" data-close="modal-rules"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-rules-title">How to Play</h2>
+        <button class="icon-btn" data-close="modal-rules" aria-label="Close">&times;</button>
+      </div>
+      <div id="rules-content" class="rules-content"></div>
+      <div class="modal-footer">
+        <button class="pill-btn primary-cta" data-close="modal-rules">Got It</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Stats Modal -->
   <div id="modal-stats" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-stats-title">
     <div class="modal-backdrop" data-close="modal-stats"></div>
@@ -157,8 +175,8 @@
     </div>
   </div>
 
-  <script src="cards.js?v=20261223-c25bdd7"></script>
-  <script src="engine.js?v=20261223-c25bdd7"></script>
-  <script src="app.js?v=20261223-c25bdd7"></script>
+  <script src="cards.js?v=20261223-cb40039"></script>
+  <script src="engine.js?v=20261223-cb40039"></script>
+  <script src="app.js?v=20261223-cb40039"></script>
 </body>
 </html>

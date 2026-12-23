@@ -11,6 +11,7 @@ Zero-build, client-only solitaire suite for 718labs. Public repo `718labs/solita
 - Stylized SVG cards: pip layouts A–10, geometric court crests for J/Q/K, themed card backs
 - Pointer Events drag-and-drop plus tap-to-move (tap tries best move: foundation, then tableau, then free cell)
 - Hints, undo (last 50 moves), auto-finish when the position is fully open
+- How-to-play explanations: ? button opens a rules modal for the current variant family (Klondike/FreeCell/Spider goal, stacking, empty-column and stock rules, plus a tip)
 - Moves/time/score HUD; per-variant played/won/best-score/best-time stats
 - localStorage persistence: active game + undo stack, stats, theme/sound preferences
 - Three themes (Emerald Felt, Midnight Slate, Royal Burgundy), Web Audio sound effects with mute

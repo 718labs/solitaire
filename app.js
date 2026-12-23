@@ -647,6 +647,56 @@
     });
   });
 
+  const RULES_GUIDE = {
+    klondike: {
+      title: 'Klondike Rules',
+      subtitle: 'Draw 1 & Draw 3 • Classic',
+      items: [
+        '<strong>Goal:</strong> Move all 52 cards to the 4 foundation piles (top right), building each suit from <strong>Ace → King</strong>.',
+        '<strong>Tableau (7 columns):</strong> Stack cards <strong>descending</strong> (K down to A) in <strong>alternating colors</strong> (red on black, black on red).',
+        '<strong>Empty columns:</strong> Only a <strong>King</strong> (or a valid run starting with a King) can fill an empty column.',
+        '<strong>Stock pile:</strong> Tap to flip 1 card (or 3 cards in Draw 3). When empty, tap again to recycle the waste pile.',
+      ],
+      tip: 'Tap a card once to auto-move it to the best open spot, or drag a card or valid stack directly.',
+    },
+    freecell: {
+      title: 'FreeCell Rules',
+      subtitle: '4 Free Cells • Strategy',
+      items: [
+        '<strong>Goal:</strong> Build all 4 foundation piles (top right) from <strong>Ace → King</strong> by suit.',
+        '<strong>All cards face-up:</strong> There is no stock pile—every card is visible from the start.',
+        '<strong>Free Cells (4 slots, top left):</strong> Hold <strong>1 temporary card</strong> each so you can uncover cards beneath.',
+        '<strong>Tableau (8 columns):</strong> Stack <strong>descending</strong> in <strong>alternating colors</strong>. <em>Any</em> card can fill an empty column.',
+        '<strong>Moving stacks:</strong> The number of cards you can drag at once scales with empty cells and empty columns: <code>(emptyCells + 1) × 2^emptyCols</code>.',
+      ],
+      tip: 'Keep at least 1–2 free cells open whenever possible so you don’t get locked out.',
+    },
+    spider: {
+      title: 'Spider Rules',
+      subtitle: '1, 2, or 4 Suits • 2 Decks (104 Cards)',
+      items: [
+        '<strong>Goal:</strong> Clear <strong>8 complete runs</strong> of <strong>King → Ace in the same suit</strong>. Complete 13-card same-suit runs clear automatically.',
+        '<strong>Tableau (10 columns):</strong> Drop a card on any card that is <strong>1 rank higher</strong>, regardless of suit or color.',
+        '<strong>Moving stacks:</strong> You can only drag a group of cards together if they are <strong>descending AND the same suit</strong>.',
+        '<strong>Empty columns:</strong> Any card or valid same-suit run can go there.',
+        '<strong>Stock pile:</strong> Deals 1 card to every column at once—all 10 columns must have at least 1 card first.',
+      ],
+      tip: 'Try to expose face-down cards early, and build same-suit sequences whenever you can.',
+    },
+  };
+
+  document.getElementById('rules-btn').addEventListener('click', () => {
+    const info = RULES_GUIDE[ruleset.family] || RULES_GUIDE.klondike;
+    document.getElementById('modal-rules-title').textContent = info.title;
+    const container = document.getElementById('rules-content');
+    container.innerHTML = `
+      <p class="rules-subtitle">${info.subtitle}</p>
+      <ul class="rules-list">${info.items.map((item) => `<li>${item}</li>`).join('')}</ul>
+      <div class="rules-tip"><strong>Tip:</strong> ${info.tip}</div>
+    `;
+    openModal('modal-rules');
+  });
+
   document.getElementById('theme-btn').addEventListener('click', () => {
     const idx = (THEMES.indexOf(prefs.theme) + 1) % THEMES.length;
     applyTheme(THEMES[idx]);
