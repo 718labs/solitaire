@@ -693,6 +693,13 @@
       <p class="rules-subtitle">${info.subtitle}</p>
       <ul class="rules-list">${info.items.map((item) => `<li>${item}</li>`).join('')}</ul>
       <div class="rules-tip"><strong>Tip:</strong> ${info.tip}</div>
+      <h3 style="margin:8px 0 0;font-size:14px;">Install on your phone</h3>
+      <ul class="rules-list">
+        <li><strong>Android:</strong> Tap <strong>Install app</strong> when it appears, or open the browser menu and choose <strong>Install app</strong>.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
+      </ul>
+      <p style="margin:0;color:var(--text-muted);">Installed, the game opens full-screen and works offline. Your stats stay on this device.</p>
     `;
     openModal('modal-rules');
   });

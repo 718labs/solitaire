@@ -1,15 +1,15 @@
 // solitaire service worker. Cache version is tied to the asset version in
-// index.html (?v=20261223-d374af1); bump both together on CSS/JS changes.
-const CACHE = "solitaire-20261223-d374af1";
+// index.html (?v=20261223-48348dd); bump both together on CSS/JS changes.
+const CACHE = "solitaire-20261223-48348dd";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./styles.css?v=20261223-d374af1",
-  "./cards.js?v=20261223-d374af1",
-  "./engine.js?v=20261223-d374af1",
-  "./app.js?v=20261223-d374af1",
-  "./pwa.js?v=20261223-d374af1",
+  "./styles.css?v=20261223-48348dd",
+  "./cards.js?v=20261223-48348dd",
+  "./engine.js?v=20261223-48348dd",
+  "./app.js?v=20261223-48348dd",
+  "./pwa.js?v=20261223-48348dd",
   "./favicon.ico",
   "./favicon-32.png",
   "./apple-touch-icon.png",
